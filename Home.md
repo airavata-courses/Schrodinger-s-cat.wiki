@@ -12,3 +12,8 @@ Develop a website which allows users to upload their own food recipe, up-vote an
 * Allows the user to register themselves up.
 * Registered user will be able to upload their recipes and manage their profile where they can keep track of the recipes they have liked and uploaded.
 * The website will also recommend various recipes to the user based on their preferences.
+
+
+## Napkin Diagram
+
+![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/master/newchef_napkin_drawing.png)
