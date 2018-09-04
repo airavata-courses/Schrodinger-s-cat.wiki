@@ -14,4 +14,4 @@ Develop a website which allows users to upload their own food recipe, up-vote an
 
 ## Napkin Diagram
 
-![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/master/newchef_napkin_drawing.png)
+![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/master/newchef_napkin_drawing.jpg)
