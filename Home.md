@@ -1,4 +1,7 @@
-# Welcome to the newchef.com wiki!
+# Welcome to the Schrödinger's cat wiki page!
+Team members: [Nawaz](https://www.linkedin.com/in/nawazhk/), [Prashanth](https://www.linkedin.com/in/prashanth-swargam-pswargam/) and [Soumya](https://www.linkedin.com/in/jlsoumya/)
+
+_Our First Project: foodcode.com_ 
 
 ## Idea
 
