@@ -1,4 +1,4 @@
-# Welcome to the newcook.com wiki!
+# Welcome to the newchef.com wiki!
 
 ## Idea
 
