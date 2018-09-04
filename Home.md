@@ -18,4 +18,4 @@ An interactive website where you can browse for recipes, upload your own creatio
 
 ## Napkin Diagram
 
-![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/master/newchef_napkin_drawing.jpg)
+![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/master/foodCode.com_napkin_diagram.jpg)
