@@ -19,3 +19,7 @@ An interactive website where you can browse for recipes, upload your own creatio
 ## Napkin Diagram
 
 ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/master/foodcodeNapkin.png)
+
+## Architecture
+
+![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/master/Architecture.png)
