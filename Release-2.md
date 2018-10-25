@@ -13,13 +13,14 @@ An interactive website where you can browse for recipes, upload your own creatio
 * feature-smtp_rabbitmq : rabbitmq server to support consumer and producer. Sends email on successful sign up and logs critical issues.
 
 ## Architecture
+* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/Architecture.png)
 
 ## Jenkins Build History
 * Check Jenkins file at https://github.com/airavata-courses/Schrodinger-s-cat/tree/releaseBranch_assignment2
 * ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/JenkinsBuild.png)
 
 ## RabbitMQ
-![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/RabbitMQ.png)
+* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/RabbitMQ.png)
 
 ## Docker Service as a swarm
 * ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/Swarm%20Cluster.png)
