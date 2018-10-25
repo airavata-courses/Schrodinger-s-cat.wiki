@@ -12,6 +12,21 @@ An interactive website where you can browse for recipes, upload your own creatio
 * feature-search_recipes_jenkinsDeployment : To be implemented in python.
 * feature-smtp_rabbitmq : rabbitmq server to support consumer and producer. Sends email on successful sign up and logs critical issues.
 
+## Architecture
+
+## Jenkins Build History
+* Check Jenkins file at https://github.com/airavata-courses/Schrodinger-s-cat/tree/releaseBranch_assignment2
+* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/JenkinsBuild.png)
+
+## RabbitMQ logs
+
+## Docker Service as a swarm
+* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/Swarm%20Cluster.png)
+* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/Active%20Services.png)
+* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/Running%20Containers.png)
+* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/Docker%20Images.png)
+
+
 ### Execute the following steps to start the project
 
 ## Step -1:
