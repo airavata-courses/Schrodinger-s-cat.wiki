@@ -18,7 +18,8 @@ An interactive website where you can browse for recipes, upload your own creatio
 * Check Jenkins file at https://github.com/airavata-courses/Schrodinger-s-cat/tree/releaseBranch_assignment2
 * ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/JenkinsBuild.png)
 
-## RabbitMQ logs
+## RabbitMQ
+![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/RabbitMQ.png)
 
 ## Docker Service as a swarm
 * ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment2/Swarm%20Cluster.png)
