@@ -22,21 +22,28 @@
 - Our application is highly available for the end user. As each microservice has multiple replicas running on two nodes, our system can handle 4000 simultaneous requests before breaking.
 
 ## Our system
-- ![Current Replications ](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/current%20replications.jpeg)
-- ![Current Deployments ](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/currentDeployment.jpeg)
+- Our current system
+ ![Current Replications ](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/current%20replications.jpeg)
+
 
 ## Load testing
 ### Login and view all attributes Microservices
+- Throughput: login and retrieve all attributes does not break at 4000 samples.
+![Login load for 100 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/loginhighestop.png)
 - ![Login load for 100 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_login100.png)
 - ![Login load for 1000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_login5000.png)
 - ![Login load for 5000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_login1000.png)
 
 ### Python Search Microservice
+- Throughput: Search feature breaks at 4000 samples.
+![Login load for 100 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/searchhighestop.png)
 - ![Search load for 100 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_python100.png)
 - ![Search load for 1000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_python1000.png)
 - ![Search load for 5000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_python3000.png)
 
 ### Python Search Microservice
+- Throughput: Front End feature faces some lag at 4000 samples.
+![Login load for 100 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/frontendhighestop.png)
 - ![FrontEnd load for 100 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_React100.png)
 - ![FrontEnd load for 1000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_React1000.png)
 - ![FrontEnd load for 5000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_React3000.png)
