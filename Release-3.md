@@ -22,6 +22,19 @@
 - Our application is highly available for the end user. As each microservice has multiple replicas running on two nodes, our system can handle 4000 simultaneous requests before breaking.
 
 ## Our system
+
 ## Load testing
 ### Login and view all attributes Microservices
+- ![Login load for 100 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_login100.png)
+- ![Login load for 1000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_login5000.png)
+- ![Login load for 5000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_login1000.png)
 
+### Python Search Microservice
+- ![Search load for 100 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_python100.png)
+- ![Search load for 1000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_python1000.png)
+- ![Search load for 5000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_python3000.png)
+
+### Python Search Microservice
+- ![FrontEnd load for 100 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_Front100.png)
+- ![FrontEnd load for 1000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_Front1000.png)
+- ![FrontEnd load for 5000 pings](https://github.com/airavata-courses/Schrodinger-s-cat/blob/release3/Graph%20Results_Front3000.png)
