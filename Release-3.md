@@ -1,6 +1,8 @@
 # Foodcode scaling architecture
 - We have used docker swarm to achieve fault tolerance, load balancing, elasticity, and high availability.
 
+### Quick Links
+- View our scaled up cluster: http://149.165.170.239:8080
 ## What all achieved?
 - Fault Tolerance
 - High Availability
