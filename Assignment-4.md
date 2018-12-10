@@ -43,6 +43,33 @@
 
 # How to set it up
 
+## Automated setup.
+This application is configured with one click deployment. Please open the [git repository](https://github.com/airavata-courses/Schrodinger-s-cat) and change the branch to "releaseBranch_Assignment4". A commit to any file in this branch will build the project from scratch. You access the application at this url.
+
+## Manual setup
+To setup this project,  a user will need a working kubernetes cluster and github cli. To install and setup a kubernetes cluster, please follow the instructions in [kubernetes official page](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/). Once the kubernetes cluster is up and running, perform the following steps.
+ * git clone https://github.com/airavata-courses/Schrodinger-s-cat.git
+ * git checkout feature-login_authentication
+ * kubectl create -f deployment-login-db.yaml
+ * kubectl create -f service-login-db.yaml
+ * kubectl create -f deployment-login.yaml
+ * kubectl create -f service-login.yaml
+ * git checkout feature-nodejs_server
+ * kubectl create -f deployment-node-server.yaml
+ * kubectl create -f service-node-server.yaml
+ * git checkout feature-react_ui
+ * kubectl create -f deployment-front-react.yaml
+ * kubectl create -f service-front-react.yaml
+ * git checkout feature-search_recipes
+ * kubectl create -f deployment-search-db.yaml
+ * kubectl create -f service-search-db.yaml
+ * kubectl create -f deployment-search-server.yaml
+ * kubectl create -f service-search-server.yaml
+ * git checkout feature-smtp_rabbitmq
+ * kubectl create -f deployment-smtp-rabbitmq.yaml
+ * kubectl create -f service-smtp-rabbitmq.yaml
+ * kubectl create -f deployment-smtp-consumer.yaml
+
 # Evolution of FoodCode.com
 ## Project 1
 * As part of project 1, we analyzed the functionality and designed a system with four micro-services. Four micro-services are namely front end, search service, login service and node service.
@@ -105,3 +132,13 @@
 ## Approaches and Issues
 * We tried a multiples concepts to do something more apart from just implementing the project in kubernetes.
 * Tried implementing "Jobs" to sync multiple replicas of postgres sql.
+
+# Major Issues:
+## Maven build:
+## Database Replication:
+ This application uses database as containers. If we replicate these containers, they run as individual database load balanced by the orchestration framework. However, as per the needs of application, all these replicas should be in same state and share data. We have explored solutions to maintain state.
+* The first solution uses on of the replica as master and other replica as slaves. If one of the master goes down,  one of the slaves will become master. All the insert and update requests will be handled by the master while slaves take care of read requests. Master will be responsible for updating the replica pods with the changes in data.
+* The second solution uses a storage server to share the data among pods. A storage server should be mounted on all the kubernetes nodes. In this approach, the performance of database pods is limited by peformance of the storage server.
+* Various frameworks are  being developed in kubernetes to automate the scaling of databases. One such framework for postgrea database is "postgres operator". The current version of this framework is not stable. Developers are working on developing this framework.
+## Jenkins Master-Slave configuration:
+A Jenkins master node will need a successful ssh connection with its slave node to communicate. Though, ssh connection between ssh master and slave node works perfectly, jenkins master was unable to communicate with slave node. We have observed this issue when we used public keys and username/password for authentication
