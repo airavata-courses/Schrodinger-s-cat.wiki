@@ -36,7 +36,7 @@ We implemented this development practice to automate testing. As we are developi
 ## Project 2
 
 Though we have a working system with functionality, there were a good number of steps and requirements to be followed to get the system up and running Upon that, we deployed system manually after every development cycle. This will be a overhead for a person to build the system from scratch. Goals of this project are to achieve continuous depolyment, one click deployment and containerization. 
-### Continuos and one-click deployment:
+### Continuous and one-click deployment:
 We used jenkins to automate depolyment. Jenkins has good user community and functionality to expand its functionality using plug-ins. We implemented jenkins with one master and one slave configuration . These two hosts can be differentiated by labels. This was done to distribute services among several hosts. We have developed jenkins jobs and pipeline scripts specific to the microservice. These pipeline scripts will have stages. Each stage will do a part of the deployment. If all these stages works fine, the deployment is marked complete and successful. Each job will listen to commit events from github and build the mircoservice in the host specified by the labels.
 
 ### Containerization:
@@ -52,3 +52,13 @@ As we are running load tests from a client which is installed on an external mac
 ## Project 4:
  The goal of project 4 is to implement the above architecture in kubernetes. We have used one kubernetes - Several child nodes. This configuration will help in scaling the microservice. In this configuration, kubernetes master will run required cluster services and manages the replication of containers. Kubernetes master node will be responsible for maintaining the containers. If container (i.e., pod) goes offline, kubernetes master will bring up a new pod which is essentially the replica of old one.
 We developed deployment and service files for each microservice. Deployment files consists of details of the docker image, replication factor and the label associated with the pod. Service files contains name of the service and selector. Selectors and labels will be used to map deployments and services.
+
+# Major Issues:
+## Maven build:
+## Database Replication:
+ This application uses database as containers. If we replicate these containers, they run as individual database load balanced by the orchestration framework. However, as per the needs of application, all these replicas should be in same state and share data. We have explored solutions to maintain state.
+* The first solution uses on of the replica as master and other replica as slaves. If one of the master goes down,  one of the slaves will become master. All the insert and update requests will be handled by the master while slaves take care of read requests. Master will be responsible for updating the replica pods with the changes in data. 
+* The second solution uses a storage server to share the data among pods. A storage server should be mounted on all the kubernetes nodes. In this approach, the performance of database pods is limited by peformance of the storage server.
+* Various frameworks are  being developed in kubernetes to automate the scaling of databases. One such framework for postgrea database is "postgres operator". The current version of this framework is not stable. Developers are working on developing this framework.
+## Jenkins Master-Slave configuration:
+A Jenkins master node will need a successful ssh connection with its slave node to communicate. Though, ssh connection between ssh master and slave node works perfectly, jenkins master was unable to communicate with slave node. We have observed this issue when we used public keys and username/password for authentication
