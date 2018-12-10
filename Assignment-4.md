@@ -43,6 +43,33 @@
 
 # How to set it up
 
+## Automated setup.
+This application is configured with one click deployment. Please open the [git repository](https://github.com/airavata-courses/Schrodinger-s-cat) and change the branch to "releaseBranch_Assignment4". A commit to any file in this branch will build the project from scratch. You access the application at this url.
+
+## Manual setup
+To setup this project,  a user will need a working kubernetes cluster and github cli. To install and setup a kubernetes cluster, please follow the instructions in [kubernetes official page](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/). Once the kubernetes cluster is up and running, perform the following steps.
+ * git clone https://github.com/airavata-courses/Schrodinger-s-cat.git
+ * git checkout feature-login_authentication
+ * kubectl create -f deployment-login-db.yaml
+ * kubectl create -f service-login-db.yaml
+ * kubectl create -f deployment-login.yaml
+ * kubectl create -f service-login.yaml
+ * git checkout feature-nodejs_server
+ * kubectl create -f deployment-node-server.yaml
+ * kubectl create -f service-node-server.yaml
+ * git checkout feature-react_ui
+ * kubectl create -f deployment-front-react.yaml
+ * kubectl create -f service-front-react.yaml
+ * git checkout feature-search_recipes
+ * kubectl create -f deployment-search-db.yaml
+ * kubectl create -f service-search-db.yaml
+ * kubectl create -f deployment-search-server.yaml
+ * kubectl create -f service-search-server.yaml
+ * git checkout feature-smtp_rabbitmq
+ * kubectl create -f deployment-smtp-rabbitmq.yaml
+ * kubectl create -f service-smtp-rabbitmq.yaml
+ * kubectl create -f deployment-smtp-consumer.yaml
+
 # Evolution of FoodCode.com
 ## Project 1
 As part of project 1, we analysed the functionality and designed a system with three microservices. Three mircoservices are namely search service, login service and node service.
