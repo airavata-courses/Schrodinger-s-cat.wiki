@@ -39,7 +39,7 @@
 * Pods are created using deployments. Deployments create replicaSets which in turn create pods.
 * This enables rolling updates and roll-back in case of faulty updates.
 * All the deployment is taken care by jenkins. Unless there is a failure on deployment, developer does not interferes into the cluster.
-* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment4/Architecture_1.png)
+* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment4/Architecture_1_1.png)
 
 # Implementation
 We have implemented the following solutions in our project :
