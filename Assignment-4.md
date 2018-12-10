@@ -152,7 +152,6 @@ To setup this project,  a user will need a working kubernetes cluster and github
 * Tried implementing "Jobs" to sync multiple replicas of Postgres SQL.
 
 # Major Issues:
-## Maven build:
 ## Database Replication:
  This application uses the database as containers. If we replicate these containers, they run as individual database load balanced by the orchestration framework. However, as per the needs of the application, all these replicas should be in the same state and share data. We have explored solutions to maintain state.
 * The first solution uses one of the replicas as master and other replicas as slaves. If one of the master goes down,  one of the slaves will become master. All the insert and update requests will be handled by the master while slaves take care of read requests. Master will be responsible for updating the replica pods with the changes in data.
