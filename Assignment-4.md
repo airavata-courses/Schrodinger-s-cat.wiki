@@ -50,4 +50,4 @@ In the previous implementation, we are running all our containers in their respe
 As we are running load tests from a client which is installed on an external machine, not only capacity of container network, but also host network will have its effect on these results. For example, Four containers running which are capable of handling 4000 requests will result in 16000 requests on one host. If the capacity of host is less than 16000 requests, it will effect the capacity of these containers. A cloud specific solution should be implemented to reduce the dependency on hosts.
 
 ## Project 4:
- The goal of project 4 is to implement the above architecture in kubernetes. 
+ The goal of project 4 is to implement the above architecture in kubernetes. We have used one kubernetes - Several child nodes. 
