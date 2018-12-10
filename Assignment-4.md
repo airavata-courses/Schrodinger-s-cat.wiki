@@ -62,7 +62,7 @@ This makes testing our code easy before we containerize our code. To check the c
 # How to set it up
 
 ## Automated setup.
-This application is configured with one click deployment. Please open the [git repository](https://github.com/airavata-courses/Schrodinger-s-cat) and change the branch to "releaseBranch_Assignment4". A commit to any file in this branch will build the project from scratch. You access the application at this [URL](129.114.16.182:31012/).
+This application is configured with one click deployment. Please open the [git repository](https://github.com/airavata-courses/Schrodinger-s-cat) and change the branch to "releaseBranch_Assignment4". A commit to any file in this branch will build the project from scratch. You access the application at this  URL (129.114.16.182:31012/).
 
 ## Manual setup
 To setup this project,  a user will need a working kubernetes cluster and github cli. To install and setup a kubernetes cluster, please follow the instructions in [kubernetes official page](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/). Once the kubernetes cluster is up and running, perform the following steps.
