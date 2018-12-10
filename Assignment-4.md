@@ -24,10 +24,10 @@
 ## Project 1
 ## Project 1
 As part of project 1, we analysed the functionality and designed a system with three microservices. Three mircoservices are namely search service, login service and node service.
-* Search Service:\n
+* Search Service:
 The search service will handle all the search requests from the user. This is developed in python using django rest framework. This microservice will store all its data into a database called "searchDb". searchDb is a postgres database. We have used physical ip addresses of machine to establish connection between searchservice and database.
-* Login Service: \n
+* Login Service:
 The login service will handle all the login and signup requests from the user. This is developed in java using JPA and hibernate frameworks. This microservice will store all its data into another database called "loginDb". loginDb is a postgres database. We have used physical ip addresses of machine to establish connection between searchservice and database.
-* Node Service:\n
+* Node Service:
 The Node service is used to route the requests among microservices. Any request from user interface manipulated by node microservice. It is also responsible for routing the requests among microservice. This microservice is developed in javascript language using ExpressJs frame work.
 
