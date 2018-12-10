@@ -44,9 +44,16 @@
 # Implementation
 We have implemented the following solutions in our project :
 * Kubernetes: For Load Balancing, Scaling and Service Discovery.
+Using Kubernetes we created a cluster which holds various nodes. Our project holds 1 master node and 3 slave nodes. Each node contains pods which run various services in them. The services are assigned to pods by Kubernetes such a way that if one node goes down our system will still be up and running because of other active pods.
+
 * RabbitMQ: For Message Passing.
+RabbitMQ communicates with Java login service. As soon as a request for login is sent Java login server sends the request to RabbitMQ, which then communicates with the consumer and then sends out an email from Java email service.
+
 * Jenkins: For Continuous Deployment.
+We have created Jenkins file for each of our services. This facilitates one-click deployment of the services. As soon as we click the build now option, the service gets deployed following the steps written in the Jenkins file. This way user won't have to perform each step while testing the deployment hence saving the errors that may happen because of manual errors.
+
 * TravisCI: For Continuous Integration.
+This makes testing our code easy before we containerize our code. To check the current build status we have attached build passing tag to each branch.
 
 # How to set it up
 
