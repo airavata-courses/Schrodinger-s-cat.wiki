@@ -22,7 +22,6 @@
 
 # Evolution of FoodCode.com
 ## Project 1
-## Project 1
 As part of project 1, we analysed the functionality and designed a system with three microservices. Three mircoservices are namely search service, login service and node service.
 * Search Service:
 The search service will handle all the search requests from the user. This is developed in python using django rest framework. This microservice will store all its data into a database called "searchDb". searchDb is a postgres database. We have used physical ip addresses of machine to establish connection between searchservice and database.
@@ -30,4 +29,13 @@ The search service will handle all the search requests from the user. This is de
 The login service will handle all the login and signup requests from the user. This is developed in java using JPA and hibernate frameworks. This microservice will store all its data into another database called "loginDb". loginDb is a postgres database. We have used physical ip addresses of machine to establish connection between searchservice and database.
 * Node Service:
 The Node service is used to route the requests among microservices. Any request from user interface manipulated by node microservice. It is also responsible for routing the requests among microservice. This microservice is developed in javascript language using ExpressJs frame work.
+
+### Continuous Integration
+We implemented this development practice to automate testing. As we are developing code regularly, we were also running test cases regularly to check if we are not overwriting the existing functionality. Travis CI eliminated this repeated work of testing code regularly. We developed travis code that would setup an environment similar to our production environment. Travis runs all the test cases and shows the results. 
+
+## Project 2
+
+Though we have a working system with functionality, there were a good number of steps and requirements to be followed to get the system up and running Upon that, we deployed system manually after every development cycle. This will be a overhead for a person to build the system from scratch. Goals of this project are to achieve continuous depolyment, one click deployment and containerization. 
+### Continuos and one-click deployment
+We used jenkins to automate depolyment. Jenkins has good user community and functionality to expand its functionality using plug-ins. We implemented jenkins with one master and one slave configuration .This was done to distribute services among several hosts. 
 
