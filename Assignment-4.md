@@ -36,6 +36,12 @@ We implemented this development practice to automate testing. As we are developi
 ## Project 2
 
 Though we have a working system with functionality, there were a good number of steps and requirements to be followed to get the system up and running Upon that, we deployed system manually after every development cycle. This will be a overhead for a person to build the system from scratch. Goals of this project are to achieve continuous depolyment, one click deployment and containerization. 
-### Continuos and one-click deployment
-We used jenkins to automate depolyment. Jenkins has good user community and functionality to expand its functionality using plug-ins. We implemented jenkins with one master and one slave configuration .This was done to distribute services among several hosts. 
+### Continuos and one-click deployment:
+We used jenkins to automate depolyment. Jenkins has good user community and functionality to expand its functionality using plug-ins. We implemented jenkins with one master and one slave configuration . These two hosts can be differentiated by labels. This was done to distribute services among several hosts. We have developed jenkins jobs and pipeline scripts specific to the microservice. These pipeline scripts will have stages. Each stage will do a part of the deployment. If all these stages works fine, the deployment is marked complete and successful. Each job will listen to commit events from github and build the mircoservice in the host specified by the labels.
 
+##Containerization:
+As we are using three different programming languages to develop microservices, each microservice had a set of installation requirements. Any host should satisfy all these requirements to run the microservice successfully. In order to avoid these installations, we containerized the applications. We developed docker containers specific to each application.All the installation requirements, startup steps are defined in the containers. These individual containers can be used to start the microservice.
+
+However, initially we used the host's network to manage communication among these microservices. As the functionality grew, it became tedious to manage the cluster. We depended on host ip address for communication among containers. To avoid this complexity, we have used swarm cluster to deploy these containers as services in a docker swarm cluster. Swarm cluster has several network types with respective limitations. We have used swarm's overlay network. This kind of network will enable communication among the containers and its respective host. We implemented a swarm cluster with a two master swarm nodes in one cluster network. Swarm cluster has a dns service that managed the ip addresses of the containers. We have assigned a name to each of our service. This name will be discoverable by containers that are deployed in the same network.  
+
+##Project 3:
