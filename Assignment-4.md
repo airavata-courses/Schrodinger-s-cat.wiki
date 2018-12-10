@@ -49,7 +49,7 @@ Using Kubernetes we created a cluster which holds various nodes. Our project hol
 
 * ### RabbitMQ: For Message Passing.
 
-RabbitMQ communicates with Java login service. As soon as a request for login is sent Java login server sends the request to RabbitMQ, which then communicates with the consumer and then sends out an email from Java email service.
+RabbitMQ communicates with Java login service. As soon as a request for Sign Up is sent Java login server sends the request to RabbitMQ, which then communicates with the consumer and then sends out an email from Java email service.
 
 * ### Jenkins: For Continuous Deployment.
 
