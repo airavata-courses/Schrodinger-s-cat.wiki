@@ -42,6 +42,10 @@
 * ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment4/Architecture_1.png)
 
 # Implementation
+We have implemented the following solutions in our project :
+* Kubernetes : For Load Balancing, Scaling and Service Discovery.
+* RabbitMQ : For Message Passing.
+* Jenkins : For Continuous Deployment.
 
 # How to set it up
 
