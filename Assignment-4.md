@@ -15,14 +15,14 @@
 
 # Architecture
 ## Number of Micro-services
-* We have developed 5 micro-services to support the application. This enabled us to de-couple the code and implement scalability concepts.
+* We have developed five micro-services to support the application. This enabled us to de-couple the code and implement scalability concepts.
 * Each micro-service performs a specific task so that the system works efficiently providing high response to the user.
 * Micro-services are:
 * * Login and User Detail Management service: Developed in Java using Spring, Spring MVC, spring-boot, PostgresSql. Has SwaggerUI enabled. Provides stateless authentication to the user.
 * * Front End : Developed in React JS. Light-weight and fluid in design. User session is maintained at the browser side.
 * * Routing Server: Developed in NodeJS. This was a design decision to setup a routing server. There are two sets of databases to be updated on adding a recipe. This transaction is handled at the nodeJs server so that the client side processing is light weight and fast.
 * * Search service: This service is implemented in django using postgresSql. This service manages all the recipe data. Stores them in the db and retrieves on demand by the user.
-* * Registration Notifier: This service notifies the user on a successful user creation. This is developed on spring architecture as well however, this service is not exposed publicly, listening to the RabbitMq server as a consumer. It sends out an email to the user if the queue is populated with right key and email id.
+* * Send Mail Service: This service notifies the user on a successful user creation. This is developed on spring architecture as well however, this service is not exposed publicly, listening to the RabbitMq server as a consumer. It sends out an email to the user if the queue is populated with right key and email id.
 
 ## Napkin Diagram
 * Initial idea to build the application.
@@ -45,33 +45,63 @@
 
 # Evolution of FoodCode.com
 ## Project 1
-As part of project 1, we analysed the functionality and designed a system with three microservices. Three mircoservices are namely search service, login service and node service.
+* As part of project 1, we analyzed the functionality and designed a system with four micro-services. Four micro-services are namely front end, search service, login service and node service.
+
 * Search Service:
-The search service will handle all the search requests from the user. This is developed in python using django rest framework. This microservice will store all its data into a database called "searchDb". searchDb is a postgres database. We have used physical ip addresses of machine to establish connection between searchservice and database.
+* * The search service will handle all the search requests from the user. This is developed in python using django rest framework. This micro-service will store all its data into a database called "searchDb". searchDb is a PostgresSql database. We have used physical ip addresses of machine to establish connection between search service and database.
+
 * Login Service:
-The login service will handle all the login and signup requests from the user. This is developed in java using JPA and hibernate frameworks. This microservice will store all its data into another database called "loginDb". loginDb is a postgres database. We have used physical ip addresses of machine to establish connection between searchservice and database.
+* * The login service will handle all the login requests and maintain user data. This is developed in java using Spring Rest architecture and hibernate frameworks. This micro-service will store all its data into another database called "loginDb". loginDb is a postgres database. We have used physical ip addresses of machine to establish connection between search service and database.
+
 * Node Service:
-The Node service is used to route the requests among microservices. Any request from user interface manipulated by node microservice. It is also responsible for routing the requests among microservice. This microservice is developed in javascript language using ExpressJs frame work.
+* * The Node service is used to route the requests among micro-services. Any request from user interface manipulated by node micro-service. It is also responsible for routing the requests among micro-service. This micro-service is developed in ExpressJs frame work.
+
+* Front End:
+* * The service is used as a front end to the system. It is developed using React JS which is very easy to develop and manipulate. Apart from providing front end, this service also maintains user sessions and provides security to the application's endpoints.
 
 ### Continuous Integration
-We implemented this development practice to automate testing. As we are developing code regularly, we were also running test cases regularly to check if we are not overwriting the existing functionality. Travis CI eliminated this repeated work of testing code regularly. We developed travis code that would setup an environment similar to our production environment. Travis runs all the test cases and shows the results.
+* We implemented continuous integration using TravisCI. This helped us in simplifying the code testing before we pack our code into containers. We have attahed a build passing tag to each branch to show its current build status.
 
 ## Project 2
 
-Though we have a working system with functionality, there were a good number of steps and requirements to be followed to get the system up and running Upon that, we deployed system manually after every development cycle. This will be a overhead for a person to build the system from scratch. Goals of this project are to achieve continuous depolyment, one click deployment and containerization.
+* Though we have a working system with functionality, there were a good number of steps and requirements to be followed to get the system up and running. Upon that, we deployed system manually after every development cycle.
+* This will be a overhead for a person to build the system from scratch. Goals of this project were to achieve continuous depolyment, one click deployment and containerization.
+
 ### Continuos and one-click deployment:
-We used jenkins to automate depolyment. Jenkins has good user community and functionality to expand its functionality using plug-ins. We implemented jenkins with one master and one slave configuration . These two hosts can be differentiated by labels. This was done to distribute services among several hosts. We have developed jenkins jobs and pipeline scripts specific to the microservice. These pipeline scripts will have stages. Each stage will do a part of the deployment. If all these stages works fine, the deployment is marked complete and successful. Each job will listen to commit events from github and build the mircoservice in the host specified by the labels.
+* We used Jenkins to automate deployment.
+* Jenkins has good user community and functionality to expand its functionality using plug-ins. We implemented jenkins with one master and one slave configuration . These two hosts can be differentiated by labels. This was done to distribute services among several hosts.
+* We have developed jenkins jobs and pipeline scripts specific to the micro-service. These pipeline scripts will have stages. Each stage will do a part of the deployment. If all these stages works fine, the deployment is marked complete and successful.
+* Each job will listen to commit events from github and build the mirco-service in the host specified by the labels.
 
 ### Containerization:
-As we are using three different programming languages to develop microservices, each microservice had a set of installation requirements. Any host should satisfy all these requirements to run the microservice successfully. In order to avoid these installations, we containerized the applications. We developed docker containers specific to each application.All the installation requirements, startup steps are defined in the containers. These individual containers can be used to start the microservice.
+* As we are using three different programming languages to develop micro-services, each micro-service had a set of installation requirements.
+* It is not necessary that a host would have all the required environments to run our application. In order to avoid these installations, we containerized the applications.
+* We developed docker containers specific to each application. All the installation requirements, startup steps are defined in the containers. These individual containers can be used to start the micro-service.
 
-However, initially we used the host's network to manage communication among these microservices. As the functionality grew, it became tedious to manage the cluster. We depended on host ip address for communication among containers. To avoid this complexity, we have used swarm cluster to deploy these containers as services in a docker swarm cluster. Swarm cluster has several network types with respective limitations. We have used swarm's overlay network. This kind of network will enable communication among the containers and its respective host. We implemented a swarm cluster with a two master swarm nodes in one cluster network. Swarm cluster has a dns service that managed the ip addresses of the containers. We have assigned a name to each of our service. This name will be discoverable by containers that are deployed in the same network.  
+### Issues and Using Docker Swarm
+* Initially we used the host's network to manage communication among these micro-services. As the functionality grew, it became tedious to manage the cluster. We depended on host ip address for communication among containers.
+* To avoid this problem, we used swarm cluster to deploy these containers as services in a docker swarm cluster.
+* Swarm cluster has several network types with respective limitations. We have used swarm's overlay network. This kind of network will enable communication among the containers and its respective host. We implemented a swarm cluster with a two master swarm nodes in one cluster network.
+* With this we achieved, automatic service discovery and load balancing. We attained this using two slave nodes and one master nodes. We also used dual-master mode but ran into authority problems when there were two masters working to manage a cluster.
+* Swarm cluster has a dns service that managed the ip addresses of the containers. We have assigned a name to each of our service. This name will be discoverable by containers that are deployed in the same network.  
+
 
 ## Project 3:
-In the previous implementation, we are running all our containers in their respective containers and each microservice has only one copy of the application serving the requests. Having only one copy will limit the capability of the functionality. In order to scale this application, we have used swarm's orchestrator. Swarm has facility to specify the physical definition of containers and total number of required replications. Physical definitions include cpu,memory, disk etc.We used this this facility of swarm to replicate services. All these containers will be identified by service name. Swarm distributes the load in round-robin fashion. We have conducted load tests on this setup using jemeter. We installed jmeter external to the cluster and conducted load tests. the results of load tests can be found in wiki page for project 3.
-### Limitations:
-As we are running load tests from a client which is installed on an external machine, not only capacity of container network, but also host network will have its effect on these results. For example, Four containers running which are capable of handling 4000 requests will result in 16000 requests on one host. If the capacity of host is less than 16000 requests, it will effect the capacity of these containers. A cloud specific solution should be implemented to reduce the dependency on hosts.
+* In the previous implementation, we are running all our containers in their respective containers and each micro-service has only one copy of the application serving the requests. Having only one copy will limit the capability of the functionality.
+* In order to scale this application, we have used swarm's orchestrator. Swarm has facility to specify the physical definition of containers and total number of required replications.
+* Physical definitions include cpu,memory, disk etc. We used this this facility of swarm to replicate services. All these containers will be identified by service name.
+* Swarm distributes the load in round-robin fashion. We have conducted load tests on this setup using Jemeter. We installed jmeter external to the cluster and conducted load tests. The results of load tests can be found in wiki page for assignment 3.
+
+### Issues :
+* On running load test using Jmeter, we discovered many implementation flaws on retrieving requested data. This was identified and resolved in later PRs.
 
 ## Project 4:
- The goal of project 4 is to implement the above architecture in kubernetes. We have used one kubernetes - Several child nodes. This configuration will help in scaling the microservice. In this configuration, kubernetes master will run required cluster services and manages the replication of containers. Kubernetes master node will be responsible for maintaining the containers. If container (i.e., pod) goes offline, kubernetes master will bring up a new pod which is essentially the replica of old one.
-We developed deployment and service files for each microservice. Deployment files consists of details of the docker image, replication factor and the label associated with the pod. Service files contains name of the service and selector. Selectors and labels will be used to map deployments and services.
+* The goal of project 4 is to implement the above architecture in kubernetes and solve a distributed computing problem. We have used one master and three children nodes to setup our application.
+* This configuration will help in rapid scaling of micro-service. Moreover, we achieved rolling updates, high availability, scalability and fault tolerance.
+* We have deployed our micro-services as deployments. Deployments in kubernetes are entities which create replicaSets which manage replication of the pods.
+* The pods deployed are exposed to outer world using services. Services are entities which are used to map internal ports to node and cluter level ports. Using these specific service names, the micro-services can network with each other.
+* Deployment files consists of details of the docker image, replication factor and the label associated with the pod. Service files contains name of the service and selector. Selectors and labels will be used to map deployments and services.
+
+## Approaches and Issues
+* We tried a multiples concepts to do something more apart from just implementing the project in kubernetes.
+* Tried implementing "Jobs" to sync multiple replicas of postgres sql.
