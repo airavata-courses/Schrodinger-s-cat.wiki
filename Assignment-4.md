@@ -5,11 +5,11 @@
   * Please ping the team members for the login token.
 
 # Quick Links
-* [Architecture] (https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#architecture)
-* [Implementation] (https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#implementation)
-* [Setup our project] (https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#how-to-set-it-up)
-* [Evolution] (https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#evolution-of-foodcodecom)
-* [Issues Faced] (https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#major-issues)
+* ([Architecture](https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#architecture))
+* ([Implementation] (https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#implementation))
+* ([Setup our project] (https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#how-to-set-it-up))
+* ([Evolution] (https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#evolution-of-foodcodecom))
+* ([Issues Faced] (https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#major-issues))
 
 * Course Project for CSCI-B656 Science Gateway Architecture.
 * Team members: [Nawaz](https://www.linkedin.com/in/nawazhk/), [Prashanth](https://www.linkedin.com/in/prashanth-swargam-pswargam/) and [Soumya](https://www.linkedin.com/in/jlsoumya/)
