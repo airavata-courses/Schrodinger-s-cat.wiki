@@ -26,7 +26,21 @@
 * Users can also see all the user details who have an account in the website.
 
 # Architecture
-## Number of Micro-services
+## Napkin Diagram
+* Initial idea to build the application.
+* We decided on providing the user with below functionalities.
+* Must Have services:
+  * Login and user details management
+  * Search and save recipe service Search
+  * Front End
+  * Routing Server
+* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment4/foodcodeNapkin.png)
+
+## Architecture Diagram
+* Architecture of deployed micro-services.
+* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment4/Architecture_2.png)
+
+### Number of Micro-services
 * We have developed five micro-services to support the application. This enabled us to de-couple the code and implement scalability concepts.
 * Each micro-service performs a specific task so that the system works efficiently providing a high response to the user.
 * Micro-services are:
@@ -35,15 +49,6 @@
   * Routing Server: Developed in NodeJS. This was a design decision to set up a routing server. There are two sets of databases to be updated on adding a recipe. This transaction is handled at the nodeJs server so that the client side processing is lightweight and fast.
   * Search service: This service is implemented in Django using PostgreSQL. This service manages all the recipe data. Stores them in the DB and retrieves on demand by the user.
   * Send Mail Service: This service notifies the user on a successful user creation. This is developed on spring architecture as well however, this service is not exposed publicly, listening to the RabbitMq server as a consumer. It sends out an email to the user if the queue is populated with right key and email id.
-
-## Napkin Diagram
-* Initial idea to build the application.
-* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment4/foodcodeNapkin.png)
-
-
-## Architecture Diagram
-* Architecture of deployed micro-services.
-* ![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/releaseBranch_assignment4/Architecture_2.png)
 
 ## Deployment Diagram
 * Current deployment on tacc.jetstream-cloud.org using Kubernetes.
