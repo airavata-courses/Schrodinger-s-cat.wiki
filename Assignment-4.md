@@ -189,19 +189,14 @@ We think the most amount of learning took place in resolving the issues. We have
 
 ## Front end
 ### Form Headers
-* We had manually set some headers in http responses. This was done to enable the browser to accept cross site server requests. Though react js is a an independent web application, it doesn't make post requests. It uses browser to make http requests. So, Any post request written in this application will be performed by the browser. This brings in a complexity here. Applications that are directly talking to UI will have to be load balanced by using load balancer server from the cloud provider. 
+* We had manually set some headers in http responses. This was done to enable the browser to accept cross site server requests. Though react js is a an independent web application, it doesn't make post requests. It uses browser to make http requests. So, Any post request written in this application will be performed by the browser. This brings in a complexity here. Applications that are directly talking to UI will have to be load balanced by using load balancer server from the cloud provider.
 ## Kubernetes implementation
 ### Follow the official guide (very important)
 * Installing kubernetes correctly is very important.
 * Apart from following the installation guide ([install from here](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/)), execute this command sysctl net.bridge.bridge-nf-call-iptables= 1 on every node before joining it in the cluster. This should be used only if you are using Flannel network.
 
 ### Max number of children = total number of worker nodes
-<<<<<<< HEAD
-* A useful link for understanding nodeport vs load balaner.
-
-=======
-All our kubernetes services are of type "nodeport". Node port services maps the application's port with a port on the node. Hence, a port on one pod will occupy a 
->>>>>>> 850a6f7170c9a797ca86c7c8720e6696e6130fbf
+* All our kubernetes services are of type "nodeport". Node port services maps the application's port with a port on the node. Hence, a port on one pod will occupy a
 ## Database Replication:
  This application uses the database as containers. If we replicate these containers, they run as individual database load balanced by the orchestration framework. However, as per the needs of the application, all these replicas should be in the same state and share data. We have explored solutions to maintain state.
 * The first solution uses one of the replicas as master and other replicas as slaves. If one of the master goes down,  one of the slaves will become master. All the insert and update requests will be handled by the master while slaves take care of read requests. Master will be responsible for updating the replica pods with the changes in data.
