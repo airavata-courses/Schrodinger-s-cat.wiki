@@ -3,7 +3,9 @@
 * Team members: [Nawaz](https://www.linkedin.com/in/nawazhk/), [Prashanth](https://www.linkedin.com/in/prashanth-swargam-pswargam/) and [Soumya](https://www.linkedin.com/in/jlsoumya/)
 * Access the website at http://129.114.16.182:31012/Homepage/
 * Access Kubernetes Dashboard at : https://129.114.16.187:31099/#!/login 
-  * Please ping the team members for the login token.
+* Jenkins build pipeline at http://129.114.16.120:8080
+* RabbitMq dashboard at http://129.114.16.187:32004/
+  * **Please ping the team members for the login token.**
 
 # Quick Links
 * ([Architecture](https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#architecture))
