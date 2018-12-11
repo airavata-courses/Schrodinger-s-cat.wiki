@@ -23,11 +23,11 @@
 * We have developed five micro-services to support the application. This enabled us to de-couple the code and implement scalability concepts.
 * Each micro-service performs a specific task so that the system works efficiently providing a high response to the user.
 * Micro-services are:
-* * Login and User Detail Management service: Developed in Java using Spring, Spring MVC, spring-boot, PostgresSql. Has SwaggerUI enabled. Provides stateless authentication to the user.
-* * Front End: Developed in React JS. Light-weight and fluid in design. A user session is maintained at the browser side.
-* * Routing Server: Developed in NodeJS. This was a design decision to set up a routing server. There are two sets of databases to be updated on adding a recipe. This transaction is handled at the nodeJs server so that the client side processing is lightweight and fast.
-* * Search service: This service is implemented in Django using PostgreSQL. This service manages all the recipe data. Stores them in the DB and retrieves on demand by the user.
-* * Send Mail Service: This service notifies the user on a successful user creation. This is developed on spring architecture as well however, this service is not exposed publicly, listening to the RabbitMq server as a consumer. It sends out an email to the user if the queue is populated with right key and email id.
+  * Login and User Detail Management service: Developed in Java using Spring, Spring MVC, spring-boot, PostgresSql. Has SwaggerUI enabled. Provides stateless authentication to the user.
+  * Front End: Developed in React JS. Light-weight and fluid in design. A user session is maintained at the browser side.
+  * Routing Server: Developed in NodeJS. This was a design decision to set up a routing server. There are two sets of databases to be updated on adding a recipe. This transaction is handled at the nodeJs server so that the client side processing is lightweight and fast.
+  * Search service: This service is implemented in Django using PostgreSQL. This service manages all the recipe data. Stores them in the DB and retrieves on demand by the user.
+  * Send Mail Service: This service notifies the user on a successful user creation. This is developed on spring architecture as well however, this service is not exposed publicly, listening to the RabbitMq server as a consumer. It sends out an email to the user if the queue is populated with right key and email id.
 
 ## Napkin Diagram
 * Initial idea to build the application.
@@ -98,16 +98,16 @@ To setup this project,  a user will need a working kubernetes cluster and github
 * As part of project 1, we analyzed the functionality and designed a system with four micro-services. Four micro-services are namely front end, search service, login service, and node service.
 
 * Search Service:
-* * The search service will handle all the search requests from the user. This is developed in Python using Django rest framework. This micro-service will store all its data into a database called "searchDb". searchDb is a PostgresSql database. We have used physical IP addresses of the machine to establish a connection between search service and database.
+  * The search service will handle all the search requests from the user. This is developed in Python using Django rest framework. This micro-service will store all its data into a database called "searchDb". searchDb is a PostgresSql database. We have used physical IP addresses of the machine to establish a connection between search service and database.
 
 * Login Service:
-* * The login service will handle all the login requests and maintain user data. This is developed in Java using Spring Rest architecture and hibernate frameworks. This micro-service will store all its data into another database called "loginDb". loginDb is a Postgres database. We have used physical IP addresses of the machine to establish a connection between search service and database.
+  * The login service will handle all the login requests and maintain user data. This is developed in Java using Spring Rest architecture and hibernate frameworks. This micro-service will store all its data into another database called "loginDb". loginDb is a Postgres database. We have used physical IP addresses of the machine to establish a connection between search service and database.
 
 * Node Service:
-* * The Node service is used to route the requests among micro-services. Any request from user interface manipulated by node micro-service. It is also responsible for routing the requests among micro-service. This micro-service is developed in the ExpressJs framework.
+  * The Node service is used to route the requests among micro-services. Any request from user interface manipulated by node micro-service. It is also responsible for routing the requests among micro-service. This micro-service is developed in the ExpressJs framework.
 
 * Front End:
-* * The service is used as a front end to the system. It is developed using React JS which is very easy to develop and manipulate. Apart from providing a front end, this service also maintains user sessions and provides security to the application's endpoints.
+  * The service is used as a front end to the system. It is developed using React JS which is very easy to develop and manipulate. Apart from providing a front end, this service also maintains user sessions and provides security to the application's endpoints.
 
 ### Continuous Integration
 * We implemented continuous integration using TravisCI. This helped us in simplifying the code testing before we pack our code into containers. We have attached a build passing tag to each branch to show its current build status.
