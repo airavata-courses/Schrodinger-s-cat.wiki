@@ -1,7 +1,7 @@
 # FoodCode.com
 
-Access the website at http://129.114.16.182:31012/Homepage/
-Access Kubernetes Dashboard at : https://129.114.16.187:31099/#!/login 
+* Access the website at http://129.114.16.182:31012/Homepage/
+* Access Kubernetes Dashboard at : https://129.114.16.187:31099/#!/login 
 * Please ping the team members for the token
 
 * Course Project for CSCI-B656 Science Gateway Architecture.
