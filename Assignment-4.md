@@ -5,7 +5,7 @@
   * Please ping the team members for the login token.
 
 # Quick Links
-*
+* 
 *
 *
 *
@@ -14,7 +14,7 @@
 * Course Project for CSCI-B656 Science Gateway Architecture.
 * Team members: [Nawaz](https://www.linkedin.com/in/nawazhk/), [Prashanth](https://www.linkedin.com/in/prashanth-swargam-pswargam/) and [Soumya](https://www.linkedin.com/in/jlsoumya/)
 
-## Our Idea behind this project was :
+# Our Idea behind this project was :
 * We have created an online catalog website for searching and adding recipes. Our motivation to create this application was the lack of an online directory of recipes. Moreover, users in our portal can be our friends, family members and everyone around, add their recipes as per cuisine genre.
 * Often, we do not have hours of time to cook. Especially being a student, either we are in a hurry to cook or we may not have as many ingredients available with us. For such scenarios, we need recipes that can be prepared in less time, utilizing only the available resources.
 
