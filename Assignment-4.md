@@ -4,6 +4,13 @@
 * Access Kubernetes Dashboard at : https://129.114.16.187:31099/#!/login 
   * Please ping the team members for the login token.
 
+# Quick Links
+*
+*
+*
+*
+*
+
 * Course Project for CSCI-B656 Science Gateway Architecture.
 * Team members: [Nawaz](https://www.linkedin.com/in/nawazhk/), [Prashanth](https://www.linkedin.com/in/prashanth-swargam-pswargam/) and [Soumya](https://www.linkedin.com/in/jlsoumya/)
 
