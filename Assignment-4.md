@@ -188,12 +188,15 @@ We think the most amount of learning took place in resolving the issues. We have
 * However, we dropped this implementation in final release because there was backend synchronization added extra overhead on the backend which was not manageable on autoscaling.
 
 ## Front end
-### Session storage vs local storage
 ### Form Headers
 
 ## Kubernetes implementation
 ### Follow the official guide (very important)
+* Installing kubernetes correctly is very important.
+* Apart from following the installation guide ([install from here](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/)), execute this command sysctl net.bridge.bridge-nf-call-iptables= 1 on every node before joining it in the cluster. This should be used only if you are using Flannel network.
+
 ### Max number of children = total number of worker nodes
+* A useful link for understanding nodeport vs load balaner.
 
 ## Database Replication:
  This application uses the database as containers. If we replicate these containers, they run as individual database load balanced by the orchestration framework. However, as per the needs of the application, all these replicas should be in the same state and share data. We have explored solutions to maintain state.
