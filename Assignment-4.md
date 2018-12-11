@@ -3,10 +3,10 @@
 * Team members: [Nawaz](https://www.linkedin.com/in/nawazhk/), [Prashanth](https://www.linkedin.com/in/prashanth-swargam-pswargam/) and [Soumya](https://www.linkedin.com/in/jlsoumya/)
 * Access the website at http://129.114.16.182:31012/Homepage/
 * **Please ping the team members for credentials to access below services.**
-  * Access Kubernetes Dashboard at : https://129.114.16.187:31099/#!/login 
+  * Access Kubernetes Dashboard at : https://129.114.16.187:31099/#!/login
   * Jenkins build pipeline at http://129.114.16.120:8080
   * RabbitMq dashboard at http://129.114.16.187:32004/
-  
+
 # Quick Links
 * ([Architecture](https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#architecture))
 * ([Implementation](https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#implementation))
@@ -158,17 +158,43 @@ To setup this project,  a user will need a working kubernetes cluster and github
 * On running load test using Jmeter, we discovered many implementation flaws on retrieving requested data. This was identified and resolved in later PRs.
 
 ## Project 4:
-* The goal of project 4 is to implement the above architecture in Kubernetes and solve a distributed computing problem. We have used one master and three children nodes to set up our application.
+* The goal of project 4 is to implement the above architecture in Kubernetes and solve a distributed system problem. We have used one master and three children nodes to set up our application.
 * This configuration will help in rapid scaling of micro-services. Moreover, we achieved rolling updates, high availability, scalability and fault tolerance.
 * We have deployed our micro-services as deployments. Deployments in Kubernetes are entities which create replica sets which manage replication of the pods.
 * The pods deployed are exposed to the outer world using services. Services are entities which are used to map internal ports to node and cluster level ports. Using these specific service names, the micro-services can network with each other.
 * Deployment files consists of details of the docker image, replication factor and the label associated with the pod. Service files contain the name of the service and selector. Selectors and labels will be used to map deployments and services.
 
 ## Approaches and Issues
-* We tried a multiples concepts to do something more apart from just implementing the project in Kubernetes.
-* Tried implementing "Jobs" to sync multiple replicas of Postgres SQL.
+* No LoadBalancer provided with OpenStack. You may argue on defining our own load-balancer using zookeeper, but hear our view below in the issue.
 
 # Major Issues:
+We think the most amount of learning took place in resolving the issues. We have summarized the important ones below.
+
+## Login and User Management Service
+### Building the login container
+* When we shifted to docker for building and containerizing our code, building the java application's turned out to be a very big challenge.
+* We decided to pull out the MySQL server (later changed to PostgresSql server) from the docker image and made two images for each functionality. ( Design Decision)
+* Unlike python or javascript based application, Java based application needs to be packed as a jar if it has to be deployed in a server. We faced a lot of issues in containerizing the code. Now, we have a fully deployable login service image which has http, curl, maven commands imported into the image. And yet it is just 230 MB.
+* To over come the issue, we first built the maven image, and then using this image, we built our java image and packed it in another image. We were suggested to take a pre built maven image, but we were storing db config files in the container and had to build a custom maven image.
+
+### From State-full to Stateless
+* There were clear improvements on using a stateless implementation of login service than a stateful one.
+* Using the stateless login service, we could replicate the service at our wish. Issues were with managing the token and handling it at front end and at the routing server.
+* Future scope for this is to keep a check at the routing server to avoid re-routing of used tokens. Moreover, we can completely eliminate the login functionality from the java based service and implement it at node server.
+
+### Replicating the storage server
+* We learnt that replicating the server to handle high influx of requests is a tough task. We tried with replicating the server, but faced incongruent data across replicas.
+* One fix we tried to avoid this was to write backend jobs to update the data.
+* However, we dropped this implementation in final release because there was backend synchronization added extra overhead on the backend which was not manageable on autoscaling.
+
+## Front end
+### Session storage vs local storage
+### Form Headers
+
+## Kubernetes implementation
+### Follow the official guide (very important)
+### Max number of children = total number of worker nodes
+
 ## Database Replication:
  This application uses the database as containers. If we replicate these containers, they run as individual database load balanced by the orchestration framework. However, as per the needs of the application, all these replicas should be in the same state and share data. We have explored solutions to maintain state.
 * The first solution uses one of the replicas as master and other replicas as slaves. If one of the master goes down,  one of the slaves will become master. All the insert and update requests will be handled by the master while slaves take care of read requests. Master will be responsible for updating the replica pods with the changes in data.
