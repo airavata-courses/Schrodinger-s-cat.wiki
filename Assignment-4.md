@@ -1,5 +1,6 @@
 # FoodCode.com
-
+* Course Project for CSCI-B656 Science Gateway Architecture.
+* Team members: [Nawaz](https://www.linkedin.com/in/nawazhk/), [Prashanth](https://www.linkedin.com/in/prashanth-swargam-pswargam/) and [Soumya](https://www.linkedin.com/in/jlsoumya/)
 * Access the website at http://129.114.16.182:31012/Homepage/
 * Access Kubernetes Dashboard at : https://129.114.16.187:31099/#!/login 
   * Please ping the team members for the login token.
@@ -10,9 +11,6 @@
 * ([Setup our project](https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#how-to-set-it-up))
 * ([Evolution](https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#evolution-of-foodcodecom))
 * ([Issues Faced](https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Assignment-4#major-issues))
-
-* Course Project for CSCI-B656 Science Gateway Architecture.
-* Team members: [Nawaz](https://www.linkedin.com/in/nawazhk/), [Prashanth](https://www.linkedin.com/in/prashanth-swargam-pswargam/) and [Soumya](https://www.linkedin.com/in/jlsoumya/)
 
 # Our Idea behind this project was :
 * We have created an online catalog website for searching and adding recipes. Our motivation to create this application was the lack of an online directory of recipes. Moreover, users in our portal can be our friends, family members and everyone around, add their recipes as per cuisine genre.
