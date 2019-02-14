@@ -18,14 +18,6 @@ Our First Project: _foodcode.com_
 * Registered Users can see what their friends have recently tried cooking.
 * The website will also recommend various recipes to the user based on their preferences.
 
-## Napkin Diagram
-
-![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/master/foodcodeNapkin.png)
-
-## Architecture
-
-![](https://github.com/airavata-courses/Schrodinger-s-cat/blob/master/Architecture.png)
-
 # Quick Links
 * ([Architecture](https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Final-Project#architecture))
 * ([Implementation](https://github.com/airavata-courses/Schrodinger-s-cat/wiki/Final-Project#implementation))
